@@ -1,0 +1,2341 @@
+{
+  "tables": {
+    "bank_account": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('bank_account_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "account_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "account_number",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "bank_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "currency_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "iban",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "routing_information",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "intermediary_bank_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "national_transfer_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "budget_control_types": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('budget_control_types_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "coa_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "fiscal_period_type_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "parent_budget_control_type",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "balance_parameter_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "foreign_currency_support",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "allow_to_exceed_criteria",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "control_at_detail_level",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "accumulated_detail_level_control",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_commitment_control",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_obligation_control",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_actual_control",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_transfer_budget",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_update_budget",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "presentation_order",
+          "type": "integer",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "budget_control_types_coa_code_fkey",
+          "column": "coa_code",
+          "ref_table": "coa",
+          "ref_column": "code"
+        },
+        {
+          "name": "budget_control_types_fiscal_period_type_code_fkey",
+          "column": "fiscal_period_type_code",
+          "ref_table": "fiscal_period_types",
+          "ref_column": "code"
+        },
+        {
+          "name": "budget_control_types_parent_budget_control_type_fkey",
+          "column": "parent_budget_control_type",
+          "ref_table": "budget_control_types",
+          "ref_column": "code"
+        }
+      ],
+      "unique": {
+        "budget_control_types_code_key": [
+          "code"
+        ]
+      }
+    },
+    "budget_controls": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('budget_controls_id_seq'::regclass)"
+        },
+        {
+          "name": "fiscal_period_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "budget_control_type_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "financial_code",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "allow_to_exceed_criteria",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "currency_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "exchange_rate",
+          "type": "numeric",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "balances",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "budget_controls_budget_control_type_code_fkey",
+          "column": "budget_control_type_code",
+          "ref_table": "budget_control_types",
+          "ref_column": "code"
+        },
+        {
+          "name": "budget_controls_currency_code_fkey",
+          "column": "currency_code",
+          "ref_table": "currency",
+          "ref_column": "code"
+        },
+        {
+          "name": "budget_controls_fiscal_period_code_fkey",
+          "column": "fiscal_period_code",
+          "ref_table": "fiscal_periods",
+          "ref_column": "code"
+        }
+      ],
+      "unique": {
+        "uq_bc_period_type_financial": [
+          "fiscal_period_code",
+          "budget_control_type_code",
+          "financial_code"
+        ]
+      }
+    },
+    "coa": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('coa_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_finalized",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_for_financials",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_for_goals",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {
+        "uq_coa_code": [
+          "code"
+        ]
+      }
+    },
+    "coa_element": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('coa_element_id_seq'::regclass)"
+        },
+        {
+          "name": "coa_table",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "parent_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "coa_fiscal_period": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('coa_fiscal_period_id_seq'::regclass)"
+        },
+        {
+          "name": "coa_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "fiscal_period_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_open_for_normal_budget_execution",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_open_for_adjustments",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_open_for_budget_planning",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "coa_segment": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('coa_segment_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "coa_tables",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "coa_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sequence",
+          "type": "integer",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "coa_table": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('coa_table_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "max_digits",
+          "type": "integer",
+          "nullable": true,
+          "default": "3"
+        },
+        {
+          "name": "stand_alone_table",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "codingblock": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('codingblock_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "string_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "coa_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "codingblock_type_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_used_in_budget_control",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "codingblock_model": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('codingblock_model_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "segments",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "codingblock_type": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('codingblock_type_id_seq'::regclass)"
+        },
+        {
+          "name": "codingblock_model",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "segment_conditions",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_used_for_expense_voucher",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_journal_voucher",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_revenue_voucher",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_offset_code",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_budget_control",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_commitments",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_obligations",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_budget_updates",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_budget_transfers",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_budget_goals",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_budget_programming",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "country": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('country_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "country_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "currency": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('currency_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "symbol",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "iso_code",
+          "type": "integer",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "currency_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cents_description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "codingblock_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_domestic_currency",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {
+        "uq_currency_code": [
+          "code"
+        ]
+      }
+    },
+    "currency_exchange_rate": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('currency_exchange_rate_id_seq'::regclass)"
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "currency_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "exchange_rate",
+          "type": "numeric",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "annual_reference_rate",
+          "type": "numeric",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "documents": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('documents_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "document_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "document_category",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "date_issued",
+          "type": "date",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "character varying",
+          "nullable": false,
+          "default": "'CREATED'::character varying"
+        },
+        {
+          "name": "organization_unit",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "posting_status",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": "'POSTED'::posting_status_enum"
+        },
+        {
+          "name": "reference_number",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_reversed",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_reversal",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "reversed_document_id",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "auto_generated",
+          "type": "boolean",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "workflow_transitions",
+          "type": "jsonb",
+          "nullable": true,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "header_attributes",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "details",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "fiscal_period",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_documents_fiscal_period",
+          "column": "fiscal_period",
+          "ref_table": "fiscal_periods",
+          "ref_column": "code"
+        }
+      ],
+      "unique": {}
+    },
+    "expense_voucher_classification": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('expense_voucher_classification_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "expense_voucher_status": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('expense_voucher_status_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "features": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('features_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "parent_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "feature_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "USER-DEFINED",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "USER-DEFINED",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "route",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {
+        "features_code_key": [
+          "code"
+        ]
+      }
+    },
+    "financial_document_model": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('financial_document_model_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "codingblock_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "fiscal_period_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "validation_rules",
+          "type": "jsonb",
+          "nullable": true,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "posting_rules",
+          "type": "jsonb",
+          "nullable": true,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "document_template",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "financial_institution": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('financial_institution_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "branches",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "financial_institution_type_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "financial_institution_type": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('financial_institution_type_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "fiscal_period_types": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('fiscal_period_types_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {
+        "uq_fiscal_period_types_code": [
+          "code"
+        ]
+      }
+    },
+    "fiscal_periods": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('fiscal_periods_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "fiscal_period_type",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "reference_fiscal_period_type",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "character varying",
+          "nullable": true,
+          "default": "'NEW'::character varying"
+        },
+        {
+          "name": "parent_fiscal_periods",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "fiscal_period_category",
+          "type": "character varying",
+          "nullable": true,
+          "default": "'REGULAR'::character varying"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {
+        "uq_fiscal_periods_code": [
+          "code"
+        ]
+      }
+    },
+    "gl_offset_code": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('gl_offset_code_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "coa_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "codingblock_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_used_for_accounts_payable",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_accounts_receivable",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_interest",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_gain_loss",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "institution_types": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('institution_types_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "hierarchy_level",
+          "type": "integer",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_ministry_level",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "coa_segment",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "institutions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('institutions_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "institution_type_application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "institution_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "parent_institution",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "accounting_office_reference",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_budget_office",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true"
+        },
+        {
+          "name": "is_accounting_office",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "financial_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "address",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "contact_information",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "parameters": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "nextval('parameters_id_seq'::regclass)"
+        },
+        {
+          "name": "main_section",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "section",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sub_section",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "parameter_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "parameter_name",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "parameter_description",
+          "type": "USER-DEFINED",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "parameter_value",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "parameter_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "payment_method": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('payment_method_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_used_for_bank_transfer",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_cheques",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_cash",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_credit_card",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "other_type_of_payments",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_default_payment",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "reports": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('reports_id_seq'::regclass)"
+        },
+        {
+          "name": "id_reporte",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "nombre",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "descripcion",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sql_text",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {
+        "reports_id_reporte_key": [
+          "id_reporte"
+        ]
+      }
+    },
+    "treasury_bank_account": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('treasury_bank_account_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "treasury_bank_account_type_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_used_for_bank_transfer",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_cheques",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_cash",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_used_for_credit_card",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "other_type_of_payments",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "has_children_accounts",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "used_in",
+          "type": "character varying",
+          "nullable": true,
+          "default": "'BOTH'::character varying"
+        },
+        {
+          "name": "currency_uses",
+          "type": "character varying",
+          "nullable": true,
+          "default": "'DOMESTIC'::character varying"
+        },
+        {
+          "name": "currency_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "accounts_payable_offset_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "accounts_receivable_offset_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "bank_account_code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "length_of_cheque_leading_zero",
+          "type": "integer",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "cheque_number_from",
+          "type": "bigint",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "cheque_number_to",
+          "type": "bigint",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "next_cheque_number",
+          "type": "bigint",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "length_of_transfer_leading_zero",
+          "type": "integer",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "transfer_id_prefix",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "next_transfer_number",
+          "type": "bigint",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "available_to_all_institutions",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "parent_treasury_bank_account_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "institutions",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "treasury_bank_account_type": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('treasury_bank_account_type_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "abbreviation",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "type_of_treasury_bank_account",
+          "type": "character varying",
+          "nullable": true,
+          "default": "'PHYSICAL'::character varying"
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "unit_of_measure": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('unit_of_measure_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "abbreviation",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "vendor": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('vendor_id_seq'::regclass)"
+        },
+        {
+          "name": "tax_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "fiscal_name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "commercial_name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "bank_details",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "contact_details",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "vendor_type_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "eligibility_for_payment",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        },
+        {
+          "name": "reason_no_eligible_for_payment",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "is_local_vendor",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        },
+        {
+          "name": "bank_account_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "country_code",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "vendor_type": {
+      "columns": [
+        {
+          "name": "code",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "abbreviation",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        },
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "nextval('vendor_type_id_seq'::regclass)"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {}
+    },
+    "workflow_documents": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('workflow_documents_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "document_type",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "document_classification",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "document_discriminator",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "allowed_status",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "initial_status",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {
+        "workflow_documents_application_id_key": [
+          "application_id"
+        ]
+      }
+    },
+    "workflow_roles": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('workflow_roles_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "workflow_document_application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "allowed_status",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_wfrole_wfdoc",
+          "column": "workflow_document_application_id",
+          "ref_table": "workflow_documents",
+          "ref_column": "application_id"
+        }
+      ],
+      "unique": {
+        "workflow_roles_application_id_key": [
+          "application_id"
+        ]
+      }
+    },
+    "workflow_transitions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('workflow_transitions_id_seq'::regclass)"
+        },
+        {
+          "name": "application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "transition_name",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "workflow_document_application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "from_status",
+          "type": "character varying",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "to_status",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "role_application_id",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "mandatory_comment",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_reverse_transition",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "validation_rules",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "posting_rules",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_wftransition_role",
+          "column": "role_application_id",
+          "ref_table": "workflow_roles",
+          "ref_column": "application_id"
+        },
+        {
+          "name": "fk_wftransition_wfdoc",
+          "column": "workflow_document_application_id",
+          "ref_table": "workflow_documents",
+          "ref_column": "application_id"
+        }
+      ],
+      "unique": {
+        "workflow_transitions_application_id_key": [
+          "application_id"
+        ]
+      }
+    },
+    "workflow_user_roles": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('workflow_user_roles_id_seq'::regclass)"
+        },
+        {
+          "name": "user",
+          "type": "character varying",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "roles",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique": {}
+    }
+  }
+}
